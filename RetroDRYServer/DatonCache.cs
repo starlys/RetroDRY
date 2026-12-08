@@ -38,7 +38,7 @@ namespace RetroDRY
         /// <param name="key"></param>
         public Daton? Get(DatonKey key)
         {
-            if (Cache.TryGetValue(key, out Item i))
+            if (Cache.TryGetValue(key, out Item? i))
             {
                 if (key is PersistonKey) //don't keep viewons in cache very long
                     i.LastAccessedUtc = DateTime.UtcNow;
@@ -75,7 +75,7 @@ namespace RetroDRY
             foreach (var key in Cache.Keys)
             {
                 if (sacredKeys.Contains(key)) continue;
-                if (!Cache.TryGetValue(key, out Item item)) continue;
+                if (!Cache.TryGetValue(key, out Item? item)) continue;
                 if (item.LastAccessedUtc < cutoff) Cache.TryRemove(key, out _);
             }
         }

@@ -100,7 +100,7 @@ namespace RetroDRY
         public IUser? GetUser(string? sessionKey)
         {
             if (sessionKey == null) return null;
-            if (!Sessions.TryGetValue(sessionKey, out SessionInfo client)) return null;
+            if (!Sessions.TryGetValue(sessionKey, out SessionInfo? client)) return null;
             client.LastAccessed = DateTime.UtcNow;
             return client.User;
         }
@@ -194,7 +194,7 @@ namespace RetroDRY
         {
             foreach (var cli in Sessions.Values)
             {
-                if (!cli.Subscriptions.TryGetValue(key, out string clientsVersion)) continue;
+                if (!cli.Subscriptions.TryGetValue(key, out string? clientsVersion)) continue;
                 if (clientsVersion != newVersion) return true;
             }
             return false;
@@ -235,7 +235,7 @@ namespace RetroDRY
                 {
                     //skip if this user doesn't need this daton
                     if (daton.Key == null || daton.Version == null) continue;
-                    if (!cli.Subscriptions.TryGetValue(daton.Key, out string version))
+                    if (!cli.Subscriptions.TryGetValue(daton.Key, out string? version))
                         continue;
                     if (version == daton.Version) continue; //don't send if client already has the latest version
 

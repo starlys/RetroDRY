@@ -415,7 +415,7 @@ namespace RetroDRY
             else tableNames = parts.Skip(1).ToArray();
 
             //find the objects
-            if (!DatonDefs.TryGetValue(datonName, out DatonDef datondef)) throw new Exception($"InheritFrom syntax '{sourceName}' does not refer to any known daton type");
+            if (!DatonDefs.TryGetValue(datonName, out DatonDef? datondef)) throw new Exception($"InheritFrom syntax '{sourceName}' does not refer to any known daton type");
             var tabledef = datondef.MainTableDef;
             foreach (string tableName in tableNames)
             {
@@ -470,7 +470,7 @@ namespace RetroDRY
         public static string? ResolvePrompt(SortedList<string, string>? prompt, IUser? user, string? defaultValue = "")
         {
             if (prompt == null) return defaultValue;
-            prompt.TryGetValue(user?.LangCode ?? "", out string s);
+            prompt.TryGetValue(user?.LangCode ?? "", out string? s);
             return s ?? defaultValue;
         }
     }

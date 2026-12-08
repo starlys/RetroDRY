@@ -63,7 +63,7 @@ namespace RetroDRY
         /// <returns>3 values: is locked at all; is locked by the given session; version number when locked</returns>
         public (bool, bool, string?) GetLockState(DatonKey datonKey, string sessionKey)
         {
-            if (Locks.TryGetValue(datonKey, out LockInfo linfo))
+            if (Locks.TryGetValue(datonKey, out LockInfo? linfo))
             {
                 bool isLockedByMe = linfo.SessionKey == sessionKey;
                 return (true, isLockedByMe, linfo.LockVersion);
@@ -93,7 +93,7 @@ namespace RetroDRY
             if (GetLockConnection == null) throw new Exception("Uninitialized LockManager");
 
             //check if already locked by this server
-            if (Locks.TryGetValue(datonKey, out LockInfo linfo))
+            if (Locks.TryGetValue(datonKey, out LockInfo? linfo))
             {
                 bool isLockedByMe = linfo.SessionKey == sessionKey;
                 if (!isLockedByMe) return (false, Constants.ERRCODE_LOCK); //someone else on this server has it locked
@@ -123,7 +123,7 @@ namespace RetroDRY
         public async Task<(bool, string?)> AssignNewVersion(DatonKey datonKey, string sessionKey)
         {
             if (GetLockConnection == null) throw new Exception("Uninitialized LockManager");
-            if (!Locks.TryGetValue(datonKey, out LockInfo linfo)) return (false, null);
+            if (!Locks.TryGetValue(datonKey, out LockInfo? linfo)) return (false, null);
             using var lockdb = await GetLockConnection();
             (bool success, string? newVersion) = RetroLock.AssgnNewVersion(lockdb, datonKey, sessionKey, ServerLifeNumber);
             if (success && newVersion != null) linfo.LockVersion = newVersion;
@@ -140,7 +140,7 @@ namespace RetroDRY
             if (GetLockConnection == null) throw new Exception("Uninitialized LockManager");
 
             //check if it is possible to unlock
-            if (Locks.TryGetValue(datonKey, out LockInfo linfo))
+            if (Locks.TryGetValue(datonKey, out LockInfo? linfo))
             {
                 bool isLockedByMe = linfo.SessionKey == sessionKey;
                 if (!isLockedByMe) return false; //can't unlock because someone else on this server has it locked

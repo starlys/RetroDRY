@@ -92,7 +92,8 @@ namespace RetroDRY
             foreach (var coldef in datondef.MainTableDef.Cols)
                 if (coldef.CSType == typeof(DateTime))
                 {
-                    var field = datondef.Type.GetField(coldef.FieldName);
+                    var field = datondef.Type.GetField(coldef.FieldName)
+                        ?? throw new Exception($"FixTopLevelDefaultsInNewPersiston could not resolve field {coldef.FieldName}");
                     field.SetValue(d, DateTime.UtcNow);
                 }
         }

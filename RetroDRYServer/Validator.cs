@@ -90,7 +90,8 @@ namespace RetroDRY
 
         private void ValidateCol(ColDef coldef, object? value, bool isCriterion)
         {
-            string valueS = value == null ? "" : value.ToString();
+            string valueS = (value == null ? "" : value.ToString())
+                ?? throw new Exception($"ValidateCol could not convert value {value} to string");
             string? prompt = DataDictionary.ResolvePrompt(coldef.Prompt, User, coldef.FieldName);
 
             //string length
@@ -100,7 +101,7 @@ namespace RetroDRY
                     maxOK = coldef.MaxLength == 0 || valueS.Length <= coldef.MaxLength;
                 if (!minOK || !maxOK)
                     Errors.Add(string.Format(DataDictionary.ResolvePrompt(coldef.LengthValidationMessage, User,
-                        defaultValue: "{0} must be {2} to {1} characters"), prompt, coldef.MaxLength, coldef.MinLength));
+                        defaultValue: "{0} must be {2} to {1} characters") ?? "", prompt, coldef.MaxLength, coldef.MinLength));
             }
 
             //numeric range
@@ -120,7 +121,7 @@ namespace RetroDRY
                 }
                 if (!isOK)
                     Errors.Add(string.Format(DataDictionary.ResolvePrompt(coldef.RangeValidationMessage, User,
-                        defaultValue: "{0} must be in range {1}-{2}"), prompt, coldef.MinNumberValue, coldef.MaxNumberValue));
+                        defaultValue: "{0} must be in range {1}-{2}") ?? "", prompt, coldef.MinNumberValue, coldef.MaxNumberValue));
             }
 
             //regex
@@ -128,7 +129,7 @@ namespace RetroDRY
             {
                 if (!Regex.IsMatch(valueS, coldef.Regex))
                     Errors.Add(string.Format(DataDictionary.ResolvePrompt(coldef.RegexValidationMessage, User,
-                        defaultValue: "{0} does not fit required pattern"), prompt));
+                        defaultValue: "{0} does not fit required pattern") ?? "", prompt));
             }
         }
     }

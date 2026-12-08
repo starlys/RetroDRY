@@ -42,7 +42,8 @@ namespace RetroDRY
         public static IList? GetMainTable(DatonDef datondef, Daton daton, bool createIfMissing = false)
         {
             if (datondef.MainTableDef == null) throw new Exception("Expected main table to be defined in RecurPoint");
-            var f = daton.GetType().GetField(datondef.MainTableDef.Name);
+            var f = daton.GetType().GetField(datondef.MainTableDef.Name)
+                ?? throw new Exception("Expected main table to be defined in RecurPoint");
             return GetChildTable(daton, f, createIfMissing);
         }
 
@@ -129,7 +130,8 @@ namespace RetroDRY
         public object GetPrimaryKey()
         {
             var pkField = GetPrimaryKeyField();
-            var pkValue = pkField.GetValue(Row);
+            var pkValue = pkField.GetValue(Row)
+                ?? throw new Exception($"GetPrimaryKey found null key");
             return pkValue;
         }
 
@@ -144,6 +146,8 @@ namespace RetroDRY
 
         private FieldInfo GetPrimaryKeyField()
         {
+            if (TableDef.PrimaryKeyFieldName == null)
+                throw new Exception($"GetPrimaryKeyField found null PrimaryKeyFieldName");
             var pkField = TableDef.RowType.GetField(TableDef.PrimaryKeyFieldName)
                 ?? throw new Exception($"{TableDef.PrimaryKeyFieldName} not found in {TableDef.Name}");
             return pkField;

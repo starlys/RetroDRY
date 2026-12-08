@@ -38,7 +38,8 @@ namespace RetroDRY
         public object? GetValue(ColDef coldef)
         {
             if (coldef.IsCustom) return GetCustom(coldef.FieldName);
-            return GetType().GetField(coldef.FieldName).GetValue(this);
+            var f = GetType().GetField(coldef.FieldName) ?? throw new Exception($"GetValue could not resolve {coldef.FieldName}");
+            return f.GetValue(this);
         }
 
         /// <summary>
@@ -49,7 +50,11 @@ namespace RetroDRY
         public void SetValue(ColDef coldef, object? value)
         {
             if (coldef.IsCustom) SetCustom(coldef.FieldName, value);
-            else GetType().GetField(coldef.FieldName).SetValue(this, value);
+            else
+            {
+                var f = GetType().GetField(coldef.FieldName) ?? throw new Exception($"SetValue could not resolve {coldef.FieldName}"); 
+                f.SetValue(this, value);
+            }
         }
 
         /// <summary>
@@ -84,8 +89,10 @@ namespace RetroDRY
             {
                 foreach (var childTableDef in tableDef.Children)
                 {
-                    var listField = tableDef.RowType.GetField(childTableDef.Name);
-                    var sourceList = listField.GetValue(this) as IList;
+                    var listField = tableDef.RowType.GetField(childTableDef.Name)
+                        ?? throw new Exception($"Cannot find field {childTableDef.Name} in Clone");
+                    var sourceList = listField.GetValue(this) as IList
+                        ?? throw new Exception("Cannot resolve source list in Clone");
                     if (sourceList != null)
                     {
                         var targetList = Utils.CreateOrGetFieldValue<IList>(target, listField)

@@ -171,7 +171,7 @@ namespace RetroDRY
             if (node.Type == JTokenType.Null) return null;
 
             //exception types
-            if (toType == typeof(byte[])) return Convert.FromBase64String(node.ToObject<string>());
+            if (toType == typeof(byte[])) return Convert.FromBase64String(node.ToObject<string>()!);
             if (toType == typeof(DateTime))
             {
                 string? s = node.ToObject<string>();
@@ -484,8 +484,12 @@ namespace RetroDRY
         private static void WriteColValue(JsonTextWriter writer, Type rowType, Row row, ColDef coldef)
         {
             object? value;
-            if (coldef.IsCustom) value = row.GetCustom(coldef.FieldName); 
-            else value = rowType.GetField(coldef.FieldName).GetValue(row);
+            if (coldef.IsCustom) value = row.GetCustom(coldef.FieldName);
+            else
+            {
+                var f = rowType.GetField(coldef.FieldName) ?? throw new Exception($"WriteColValue could not resolve {coldef.FieldName}");
+                value = f.GetValue(row);
+            }
             string jsonValue = FormatRawJsonValue(coldef, value);
             writer.WriteRawValue(jsonValue);
         }
@@ -519,7 +523,7 @@ namespace RetroDRY
             foreach ((string code, string englishMessage) in Constants.EnglishMessages)
             {
                 messages[code] = englishMessage;
-                if (dictByLanguage?.TryGetValue(code, out string overrideMessage) == true) messages[code] = overrideMessage;
+                if (dictByLanguage?.TryGetValue(code, out string? overrideMessage) == true) messages[code] = overrideMessage;
             }
 
             return new DataDictionaryResponse

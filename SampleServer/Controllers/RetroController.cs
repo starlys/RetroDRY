@@ -1,6 +1,7 @@
 ﻿using System;
 using System.IO;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Net.Http.Headers;
 using RetroDRY;
@@ -26,7 +27,7 @@ namespace SampleServer.Controllers
         [HttpGet("export")]
         public IActionResult Export(string key) 
         {
-            Response.Headers.Add(HeaderNames.ContentDisposition, "attachment; filename=data.csv");
+            Response.Headers.Append(HeaderNames.ContentDisposition, "attachment; filename=data.csv");
             return GetRetroverse().HandleHttpExport(key);
         }
 

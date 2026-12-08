@@ -134,7 +134,7 @@ namespace RetroDRY
         /// </summary>
         /// <param name="obj"></param>
         /// <returns></returns>
-        public override bool Equals(object obj)
+        public override bool Equals(object? obj)
         {
             return ((obj is PersistonKey k)
                 && k.WholeTable == WholeTable
@@ -292,7 +292,7 @@ namespace RetroDRY
         /// True if obj is a ViewonKey with the same string representation
         /// </summary>
         /// <param name="obj"></param>
-        public override bool Equals(object obj)
+        public override bool Equals(object? obj)
         {
             return ((obj is ViewonKey k)
                 && k.AsString == AsString);

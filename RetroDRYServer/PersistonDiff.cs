@@ -98,7 +98,8 @@ namespace RetroDRY
             if (datondef.MultipleMainRows)
             {
                 bool anyChanges = false;
-                var field = target.GetType().GetField(datondef.MainTableDef.Name);
+                var field = target.GetType().GetField(datondef.MainTableDef.Name)
+                    ?? throw new Exception($"Row class {target.GetType().Name} must include field member {datondef.MainTableDef.Name}");
                 var targetList = Utils.CreateOrGetFieldValue<IList>(target, field)
                     ?? throw new Exception($"Row class {target.GetType().Name} must include field member {datondef.MainTableDef.Name}");
                 foreach (var source in MainTable)

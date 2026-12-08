@@ -145,7 +145,8 @@ namespace RetroDRY
             };
             if (diff.DatonDef.MultipleMainRows)
             {
-                var mainListField = diff.DatonDef.Type.GetField(tdata.TableDef.Name);
+                var mainListField = diff.DatonDef.Type.GetField(tdata.TableDef.Name)
+                    ?? throw new Exception($"Save expected field {tdata.TableDef.Name} to exist");
                 tdata.PristineList = mainListField.GetValue(pristineDaton) as IList;
                 tdata.ModifiedList = mainListField.GetValue(modifiedDaton) as IList;
                 await TraverseDiffList(tdata, null, null);
@@ -164,7 +165,9 @@ namespace RetroDRY
         /// <param name="tdata"></param>
         protected async Task TraverseDiffList(TraversalData tdata, Row? singleMainPristineRow, Row? singleMainModifiedRow)
         {
-            var pkField = tdata.TableDef.RowType.GetField(tdata.TableDef.PrimaryKeyFieldName);
+            if (tdata.TableDef.PrimaryKeyFieldName == null) throw new Exception($"TraverseDiffList expected a PrimaryKeyFieldName");
+            var pkField = tdata.TableDef.RowType.GetField(tdata.TableDef.PrimaryKeyFieldName)
+                ?? throw new Exception($"TraverseDiffList expected PrimaryKeyFieldName {tdata.TableDef.PrimaryKeyFieldName} to exist");
 
             foreach (var row in tdata.DiffRowList)
             {
@@ -207,7 +210,8 @@ namespace RetroDRY
                     {
                         var childTableDef = child.Key;
                         var childRows = child.Value;
-                        var listField = tdata.TableDef.RowType.GetField(childTableDef.Name);
+                        var listField = tdata.TableDef.RowType.GetField(childTableDef.Name)
+                            ?? throw new Exception($"TraverseDiffList expected field {childTableDef.Name} to exist");
 
                         //get pristine list
                         IList? childPristineList = null;
