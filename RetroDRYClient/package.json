@@ -23,7 +23,6 @@
   },
   "scripts": {
     "utest": "mocha",
-    "itest": "http-server ../ -o IntegrationTestClient/index.html",
     "build": "tsup && tsc --emitDeclarationOnly"
   },
   "repository": {

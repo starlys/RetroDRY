@@ -1,7 +1,12 @@
-import React, { useState } from 'react';
-import { DatonDefResponse, PanelLayout, Session, TableDefResponse } from 'retrodryclient';
-import CardView from './CardView';
-import { DatonStackLayer } from './DatonStackState';
+import { useState } from "react";
+import CardView from "./CardView";
+import { type DatonStackLayer } from "./DatonStackState";
+import type Session from "../../../RetroDRYClient/src/Session";
+import type {
+  DatonDefResponse,
+  TableDefResponse,
+} from "../../../RetroDRYClient/src/wireTypes";
+import type { PanelLayout } from "../../../RetroDRYClient/src/layouts";
 
 //Displays all rows of a daton table in card format
 //props.session is the session for obtaining layouts
@@ -11,33 +16,48 @@ import { DatonStackLayer } from './DatonStackState';
 //props.edit is true to display with editors; false for read only
 //props.layer is the optional DatonStackState layer data for the containing stack (can be omitted if this is used outside a stack)
 interface TProps {
-    session: Session;
-    datonDef: DatonDefResponse;
-    rows: any[];
-    tableDef: TableDefResponse;
-    edit?: boolean;
-    layer?: DatonStackLayer;
+  session: Session;
+  datonDef: DatonDefResponse;
+  rows: any[];
+  tableDef: TableDefResponse;
+  edit?: boolean;
+  layer?: DatonStackLayer;
 }
 const Component = (props: TProps) => {
-    const {session, rows, datonDef, tableDef, edit, layer} = props;
-    const [cardLayout, setCardLayout] = useState<PanelLayout|undefined>();
+  const { session, rows, datonDef, tableDef, edit, layer } = props;
+  const [cardLayout, setCardLayout] = useState<PanelLayout | undefined>();
 
-    //initialize
-    let localLayout = cardLayout;
-    if (!localLayout) {
-        let businessContext = layer ? layer.businessContext : '';
-        localLayout = session.layouts.getCard(datonDef.name, tableDef.name, businessContext);
-        setCardLayout(localLayout);
-    }
+  //initialize
+  let localLayout = cardLayout;
+  if (!localLayout) {
+    let businessContext = layer ? layer.businessContext : "";
+    localLayout = session.layouts.getCard(
+      datonDef.name,
+      tableDef.name,
+      businessContext,
+    );
+    setCardLayout(localLayout);
+  }
 
-    return <>
-        {rows.map(row =>
-            <>
-                <CardView session={session} row={row} overrideCard={localLayout} datonDef={datonDef} tableDef={tableDef} edit={edit} layer={layer} showChildTables={true}/>
-                <hr/>
-            </>
-        )}
+  return (
+    <>
+      {rows.map((row) => (
+        <>
+          <CardView
+            session={session}
+            row={row}
+            overrideCard={localLayout}
+            datonDef={datonDef}
+            tableDef={tableDef}
+            edit={edit}
+            layer={layer}
+            showChildTables={true}
+          />
+          <hr />
+        </>
+      ))}
     </>
+  );
 };
 
 export default Component;
