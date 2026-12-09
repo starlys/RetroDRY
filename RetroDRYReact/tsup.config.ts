@@ -1,9 +1,9 @@
 import { defineConfig } from "tsup";
 
 export default defineConfig({
-  entry: ["src/index.ts"],
+  entry: ["src/*.tsx"],
   format: ["esm", "cjs"],
-  dts: false,
+  dts: true,
   bundle: false,
   splitting: false,
   sourcemap: true,

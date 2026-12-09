@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Session from "../../RetroDRYClient/src/Session";
-import CardView from "./retro/CardView";
-import DatonStackLayer from "./retro/DatonStackState";
+import CardView from "../../RetroDRYReact/src/CardView";
+import DatonStackLayer from "../../RetroDRYReact/src/DatonStackState";
 
 //sample of a different way to choose sale items
 const itemSelectionPanel = (row: any, _: boolean, _1: DatonStackLayer) => {
