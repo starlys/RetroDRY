@@ -1,23 +1,30 @@
 {
-    "compilerOptions": {
-        "target": "es5",
-        "lib": ["es6", "DOM", "ES2015", "ES2017"],
-        "module": "ESNext",
-        "outDir": "./dist",
-        "sourceMap": true,
-        "strict": true,
-        "declaration": true,
-        "noImplicitReturns": true,
-        "forceConsistentCasingInFileNames": true,
-        "noUnusedLocals": true,
-        "downlevelIteration": true,
-        "jsx": "react",
-        "allowSyntheticDefaultImports": true,
-        "moduleResolution": "node",
-        "skipLibCheck": true,
+  // Visit https://aka.ms/tsconfig to read more about this file
+  "compilerOptions": {
+    // File Layout
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    // Environment Settings/outputs
+    "module": "esnext",
+    "target": "es2020",
+    "types": [],
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "jsx": "react-jsx",
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+        "moduleResolution": "bundler",
         "esModuleInterop": true,
-        "types": []
-    },
-    "include": ["src"],
-    "exclude": ["node_modules"]
+
+    // Typechecking Options
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "strict": true,
+    "isolatedModules": true,
+    "noUncheckedSideEffectImports": true,
+    "moduleDetection": "force",
+    "skipLibCheck": true,
+  },
+  "include": ["src"]
 }
