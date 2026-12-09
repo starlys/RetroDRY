@@ -41,21 +41,21 @@ function isEditable(row: any, colDef: ColDefResponse) {
 //props.overrideCard is the PanelLayout to use (if omitted, uses the default defined by the session)
 //props.datonDef is the DatonDefResponse (metadata for whole daton)
 //props.tableDef is the TableDefResponse which is the metadata for props.row
-//props.edit is true to display with editors; false for read only (ignored for criteria)
+//props.edit is true to display with editors; falsy for read only (ignored for criteria)
 //props.layer is the optional DatonStackState layer data for the containing stack (can be omitted if this is used outside a stack)
 //props.showChildTables is true if you want to show child tables (the default when shown in a stack)
 //props.isNested is true for nested CardViews; should be omitted from user code
 interface TProps {
   session: Session;
   row?: any;
-  criset?: { [name: string]: string };
-  overrideCard?: PanelLayout;
+  criset?: { [name: string]: string } | undefined;
+  overrideCard?: PanelLayout | undefined;
   datonDef: DatonDefResponse;
   tableDef: TableDefResponse;
-  edit?: boolean;
-  layer?: DatonStackLayer;
-  showChildTables?: boolean;
-  isNested?: boolean;
+  edit?: boolean | undefined;
+  layer?: DatonStackLayer | undefined;
+  showChildTables?: boolean | undefined;
+  isNested?: boolean | undefined;
   validationCount?: number; //not documented
 }
 const Component = (props: TProps) => {
@@ -121,7 +121,7 @@ const Component = (props: TProps) => {
       if (colInfos.length) {
         let cells: ReactElement[] = [];
         for (let idx2 = 0; idx2 < colInfos.length; ++idx2) {
-          const c = colInfos[idx2];
+          const c = colInfos[idx2]!;
           const editableCol = isEditable(row, c.colDef);
           if (isCriteria || (edit && editableCol))
             cells.push(
@@ -150,7 +150,7 @@ const Component = (props: TProps) => {
         }
         child = (
           <>
-            <span className="card-label">{colInfos[0].colDef.prompt}</span>
+            <span className="card-label">{colInfos[0]!.colDef.prompt}</span>
             {cells}
           </>
         );
@@ -198,20 +198,20 @@ const Component = (props: TProps) => {
   if (showChildTables && !isNested && !isCriteria && tableDef.children) {
     childGridElements = [];
     for (let i = 0; i < tableDef.children.length; ++i) {
-      const childTableDef = tableDef.children[i];
+      const childTableDef = tableDef.children[i]!;
       let childRows = row[childTableDef.name];
       if (!childRows) {
         childRows = [];
         row[childTableDef.name] = childRows;
       }
-      if (edit || childRows.length)
+      if (edit || childRows.length || childTableDef)
         childGridElements.push(
           <GridView
             key={"g" + i}
             session={session}
             rows={childRows}
             datonDef={datonDef}
-            tableDef={childTableDef}
+            tableDef={childTableDef!}
             edit={edit ?? false}
             layer={layer}
           />,

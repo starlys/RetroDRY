@@ -33,7 +33,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "prep1": "copyfiles --flat ../SampleClient/src/retro/*.ts* src",
+    "HIDEprep1": "copyfiles --flat ../SampleClient/src/retro/*.ts* src",
     "prep2": "tsup"
   },
   "dependencies": {

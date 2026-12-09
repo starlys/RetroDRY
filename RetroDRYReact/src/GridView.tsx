@@ -32,9 +32,9 @@ interface TProps {
   datonDef: DatonDefResponse;
   tableDef: TableDefResponse;
   edit: boolean;
-  layer?: DatonStackLayer;
-  overrideGrid?: GridLayout;
-  sortClicked?: (colName: string) => void;
+  layer?: DatonStackLayer | undefined;
+  overrideGrid?: GridLayout | undefined;
+  sortClicked?: ((colName: string) => void) | undefined;
 }
 const Component = (props: TProps) => {
   const { rows, datonDef, tableDef, edit, session, layer } = props;
