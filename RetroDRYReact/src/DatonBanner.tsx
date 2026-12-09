@@ -2,7 +2,7 @@ import { useState } from "react";
 import DatonKey from "retrodryclient/datonKey";
 import { securityUtil } from "retrodryclient/securityUtil";
 import Session from "retrodryclient/session";
-import { DatonDefResponse } from "retrodryclient/wireTypes";
+import type { DatonDefResponse } from "retrodryclient/wireTypes";
 
 //displays banner in datonstack for a daton
 //props.datonDef is the metadata for the daton

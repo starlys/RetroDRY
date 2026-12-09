@@ -6,9 +6,10 @@
     "outDir": "./dist",
 
     // Environment Settings
-    "module": "nodenext",
+    "module": "esnext",
     "target": "esnext",
     "types": [],
+    "moduleResolution": "bundler",
 
     // Outputs
     "sourceMap": true,

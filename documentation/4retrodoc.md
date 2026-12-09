@@ -134,6 +134,16 @@ create index BigTable_Name on BigTable(name);
 
 # Change - rebuild - test cycle
 
+## Understanding the different client packages
+
+RetroDRYClient is the non-visual pure code for handling data. It uses tsup as a build tool.
+
+IntegrationTestClient is a non-framework web page that has direct file references into RetroDRYClient. It uses vite as a build tool.
+
+RetryDRYReact is all the React components. It uses tsup as a build tool. RetroDRYClient and RetroDRYReact are the two packages that are distributed.
+
+SampleClient is used to test and develop React components. It uses vite as a build tool. The setup of SampleClient, which is unusual, is the result of a lot of trial/error/hacks to get the packages to play together. In the end there are no file-references between packages (other than the integration test), so the SampleClient uses 'retrodryclient' as a NPM downloaded package, and owns the react components in src/retro. The component files get copied over to RetroDRYReact package for publishing, but you do the development within SampleClient. While developing in SampleClient, if you need to change the base (non-React) code in RetroDRYClient, you must change there, unit test, publish, and then consume the published package in SampleClient.
+
 ## Running unit tests
 
 - Server side unit tests
@@ -169,10 +179,7 @@ create index BigTable_Name on BigTable(name);
 
 - Ensure the terminal is in SampleClient folder, then use commands:
   - Install dependencies including the local dependency on retrodry: npm i
-  - Run react app and watch for changes: npm start
-  - Or you can try this if https isn't working for you locally: npm start-http
-
-- When you make changes in the folder SampleClient/src/retro, it rebuilds dynamically. But when you make changes in RetroDRYClient, you must re-issue 'npm run builddev' in that folder, which you can do by having two terminal sessions open. That change will be noticed by the dev server.
+  - Run react app and watch for changes: npm run dev
 - Do not make changes in RetroDRYReact (for the reason, see distribution section below).
 
 # Distribution
@@ -187,11 +194,12 @@ create index BigTable_Name on BigTable(name);
 - Issue this command, replacing API key and version with the correct values:
   - dotnet nuget push RetroDRY.1.0.0.nupkg -k YOURAPIKEYHERE -s https://api.nuget.org/v3/index.json
 
-## Distribution of the client side retrodry library
+## Distribution of the client side retrodry non-visual library
 
 - Update the version number in RetroDRYClient/package.json.
 - In terminal, go to RetroDRYClient folder
-- Build for production using command: npm run buildprod
+- If needed: npm install
+- Build for production using command: npm run build
 - (first time) Create npm account using command: npm adduser
 - Log into npm using command: npm login
 - Publish using command: npm publish
@@ -204,9 +212,10 @@ is done in the SampleClient folder. The copies are not in source control.
 - Update the version number in RetroDRYReact/package.json.
 - Also in RetroDRYReact/package.json, update the version number of RetroDRYClient in two places: dev dependencies and peer dependencies.
 - In terminal, go to RetroDRYReact folder
-- Build for publishing using both of these commands:
+- Build for publishing using these commands:
+  - npm install
   - npm run prep1
   - npm run prep2
-- If the prep2 command (which does the build) emits errors, you may have to fix those errors in the SampleClient folder, then run prep1 and prep2 again. (For some reason that isn't diagnosed at the time of this writing, the typescript rules or version is different between these two packages.)
+- If the prep2 command (which does the build) emits errors, you may have to fix those errors in the SampleClient folder, then run prep1 and prep2 again.
 - Create npm account or login as above
 - Publish using command: npm publish

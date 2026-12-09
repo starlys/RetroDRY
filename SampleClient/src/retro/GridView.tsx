@@ -6,18 +6,15 @@ import type {
   ColDefResponse,
   DatonDefResponse,
   TableDefResponse,
-} from "../../../RetroDRYClient/src/wireTypes";
-import type Session from "../../../RetroDRYClient/src/Session";
-import type {
-  GridColumnLayout,
-  GridLayout,
-} from "../../../RetroDRYClient/src/layouts";
-import { securityUtil } from "../../../RetroDRYClient/src/securityUtil";
-import { seedNewRow } from "../../../RetroDRYClient/src/utils";
+} from "retrodryclient/wireTypes";
+import Session from "retrodryclient/session";
+import { GridColumnLayout, GridLayout } from "retrodryclient/layouts";
+import { seedNewRow } from "retrodryclient/utils";
+import { securityUtil } from "retrodryclient/securityUtil";
 
 interface GridColInfo {
   width: number;
-  colDef?: ColDefResponse;
+  colDef?: ColDefResponse | undefined;
 }
 
 //Displays all rows of a daton table in grid format
@@ -35,9 +32,9 @@ interface TProps {
   datonDef: DatonDefResponse;
   tableDef: TableDefResponse;
   edit: boolean;
-  layer?: DatonStackLayer;
-  overrideGrid?: GridLayout;
-  sortClicked?: (colName: string) => void;
+  layer?: DatonStackLayer | undefined;
+  overrideGrid?: GridLayout | undefined;
+  sortClicked?: ((colName: string) => void) | undefined;
 }
 const Component = (props: TProps) => {
   const { rows, datonDef, tableDef, edit, session, layer } = props;

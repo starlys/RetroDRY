@@ -2,7 +2,10 @@ import { useState } from "react";
 import CardView from "./CardView";
 import { type DatonStackLayer } from "./DatonStackState";
 import type Session from "retrodryclient/session";
-import { DatonDefResponse, TableDefResponse } from "retrodryclient/wireTypes";
+import type {
+  DatonDefResponse,
+  TableDefResponse,
+} from "retrodryclient/wireTypes";
 import { PanelLayout } from "retrodryclient/layouts";
 
 //Displays all rows of a daton table in card format

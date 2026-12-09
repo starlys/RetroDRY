@@ -2,7 +2,7 @@ import { useState, useReducer, type ReactElement } from "react";
 import DisplayValue from "./DisplayValue";
 import CardView from "./CardView";
 import { type DatonStackLayer } from "./DatonStackState";
-import {
+import type {
   ColDefResponse,
   DatonDefResponse,
   TableDefResponse,

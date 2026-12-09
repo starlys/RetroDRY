@@ -1,7 +1,7 @@
 import { useState } from "react";
 import globals from "./globals";
-import DatonStack from "../../RetroDRYReact/src/DatonStack";
-import DatonStackState from "../../RetroDRYReact/src/DatonStackState";
+import DatonStack from "./retro/DatonStack";
+import DatonStackState from "./retro/DatonStackState";
 import PointOfSaleEntry from "./PointOfSaleEntry";
 
 import "./App.css";

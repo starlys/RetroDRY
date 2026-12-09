@@ -1,7 +1,7 @@
 import DatonKey, { parseDatonKey } from "retrodryclient/datonKey";
 import Session from "retrodryclient/session";
 import { afterSetRowValue } from "retrodryclient/utils";
-import {
+import type {
   ColDefResponse,
   DatonDefResponse,
   TableDefResponse,

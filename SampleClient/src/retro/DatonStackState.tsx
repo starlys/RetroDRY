@@ -1,11 +1,11 @@
-import DatonKey, { parseDatonKey } from "../../../RetroDRYClient/src/datonKey";
-import type Session from "../../../RetroDRYClient/src/Session";
+import DatonKey, { parseDatonKey } from "retrodryclient/datonKey";
+import Session from "retrodryclient/session";
+import { afterSetRowValue } from "retrodryclient/utils";
 import type {
   ColDefResponse,
   DatonDefResponse,
   TableDefResponse,
-} from "../../../RetroDRYClient/src/wireTypes";
-import { afterSetRowValue } from "../../../RetroDRYClient/src/utils";
+} from "retrodryclient/wireTypes";
 
 export interface DatonStackLayer {
   stackstate: DatonStackState; //reference to owning object
@@ -138,7 +138,7 @@ export default class DatonStackState {
     const idx = this.layers.findIndex((x) => x.datonKey === key);
     if (idx >= 0) {
       if (doUnsubscribe) {
-        this.session.changeSubscribeState([this.layers[idx].daton], 0);
+        this.session.changeSubscribeState([this.layers[idx]!.daton], 0);
       }
       this.layers.splice(idx, 1);
       this.callOnChanged();
@@ -161,7 +161,7 @@ export default class DatonStackState {
     if (!daton) return;
     const idx = this.layers.findIndex((x) => x.datonKey === oldKey);
     if (idx < 0) return;
-    const layer = this.layers[idx];
+    const layer = this.layers[idx]!;
     layer.datonKey = daton.key;
     layer.daton = daton;
     layer.edit = false;
@@ -192,7 +192,7 @@ export default class DatonStackState {
         (s) => s.indexOf("_sort=") === 0,
       );
       if (sortSegIdx >= 0) keyWithSort.otherSegments.splice(sortSegIdx, 1);
-      const colUppercased = colName[0].toUpperCase() + colName.substring(1);
+      const colUppercased = colName[0]!.toUpperCase() + colName.substring(1);
       keyWithSort.otherSegments.push("_sort=" + colUppercased);
       await this.replaceKey(layer.datonKey, keyWithSort.toKeyString(), false);
     }

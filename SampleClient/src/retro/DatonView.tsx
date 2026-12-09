@@ -4,19 +4,16 @@ import GridView from "./GridView";
 import DatonBanner from "./DatonBanner";
 import CardStack from "./CardStack";
 import { type DatonStackLayer } from "./DatonStackState";
-import DatonKey, { parseDatonKey } from "../../../RetroDRYClient/src/datonKey";
 import type {
   DatonDefResponse,
   TableDefResponse,
-} from "../../../RetroDRYClient/src/wireTypes";
-import type Session from "../../../RetroDRYClient/src/Session";
-import IdleTimer from "../../../RetroDRYClient/src/idleTimer";
-import {
-  validateAll,
-  validateCriteria,
-} from "../../../RetroDRYClient/src/utils";
-import { TableRecurPointFromDaton } from "../../../RetroDRYClient/src/recurPoint";
-import { securityUtil } from "../../../RetroDRYClient/src/securityUtil";
+} from "retrodryclient/wireTypes";
+import DatonKey, { parseDatonKey } from "retrodryclient/datonKey";
+import Session from "retrodryclient/session";
+import IdleTimer from "retrodryclient/idleTimer";
+import { validateAll, validateCriteria } from "retrodryclient/utils";
+import { TableRecurPointFromDaton } from "retrodryclient/recurPoint";
+import { securityUtil } from "retrodryclient/securityUtil";
 
 //given the old viewon key and criset (object indexed by coldef names, containing strings), build a new key
 function buildViewonKey(
@@ -30,7 +27,7 @@ function buildViewonKey(
     let criValue = criset[colDef.name];
     if (!criValue) continue;
     let name = colDef.name;
-    name = name[0].toUpperCase() + name.substr(1);
+    name = name[0]!.toUpperCase() + name.substr(1);
     segments.push(name + "=" + criValue);
   }
   return new DatonKey(parsedOldKey.typeName, segments).toKeyString();
@@ -44,7 +41,7 @@ function unpackViewonKey(key: string): { [name: string]: string } {
     const eq = segment.indexOf("=");
     if (eq > 0) {
       let name = segment.substring(0, eq);
-      name = name[0].toLowerCase() + name.substring(1);
+      name = name[0]!.toLowerCase() + name.substring(1);
       ret[name] = segment.substring(eq + 1);
     }
   }
@@ -240,7 +237,7 @@ export default React.memo((props: TProps) => {
         if (layer && layer.propagateSaveToViewon)
           layer.propagateSaveToViewon(daton);
         if (isNew) {
-          const newKey = saveInfo.details[0].newKey;
+          const newKey = saveInfo.details[0]!.newKey;
           if (newKey) {
             await layer.stackstate.replaceKey(daton.key, newKey, false);
             //note that here, this DatonView instance is no longer mounted
@@ -252,7 +249,7 @@ export default React.memo((props: TProps) => {
             doSubscribe: true,
             forceCheckVersion: true,
           });
-          const loadResult = loadResults[0];
+          const loadResult = loadResults[0]!;
           if (loadResult.daton) {
             layer.stackstate.replaceDaton(daton.key, loadResult.daton);
           }
@@ -285,7 +282,7 @@ export default React.memo((props: TProps) => {
         cancelIdleTimer();
         if (layer) layer.stackstate.removeByKey(daton.key, true);
       } else {
-        const result = saveInfo.details[0];
+        const result = saveInfo.details[0]!;
         setErrorItems(result.errors || []);
       }
     } catch {
@@ -313,7 +310,7 @@ export default React.memo((props: TProps) => {
       const loadResults = await session.getMulti([newKey], {
         forceCheckVersion: true,
       });
-      const loadResult = loadResults[0];
+      const loadResult = loadResults[0]!;
       if (loadResult.daton) {
         //tell stack to replace this instance with a new daton view
         validationCount.current = validationCount.current + 1;
@@ -407,7 +404,7 @@ export default React.memo((props: TProps) => {
       if (layer && (criset.current._page || !daton.isComplete))
         topPagingButtons = buildTopPagingButtons(
           layer,
-          parseInt(criset.current._page),
+          parseInt(criset.current._page!),
           !daton.isComplete,
         );
       topContent = (

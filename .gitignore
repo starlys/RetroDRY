@@ -7,4 +7,4 @@ obj
 node_modules
 /RetroDRYClient/dist
 /RetroDRYReact/dist
-/SampleClient/build
+/SampleClient/dist

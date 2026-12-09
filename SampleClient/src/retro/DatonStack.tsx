@@ -1,7 +1,7 @@
 import { useReducer } from "react";
 import DatonStackState from "./DatonStackState";
 import DatonView from "./DatonView";
-import type Session from "../../../RetroDRYClient/src/Session";
+import Session from "retrodryclient/session";
 
 //View/edit a stack of datons supporting some interoperations between them
 //props.session is the session for obtaining layouts

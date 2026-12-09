@@ -1,6 +1,5 @@
-import type { GridLayout } from "retrodryclient/gridLayout";
-import type { PanelLayout } from "retrodryclient/panelLayout";
-import { type DatonStackLayer } from "../../RetroDRYReact/src/DatonStackState";
+import { type DatonStackLayer } from "./retro/DatonStackState";
+import type { GridLayout, PanelLayout } from "retrodryclient/layouts";
 
 //custom button behaviors
 const resetCustomerNotesButton = (

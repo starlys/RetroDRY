@@ -1,8 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-//import "./index.css";
 import App from "./App.tsx";
-import Session from "../../RetroDRYClient/src/Session.ts";
+import Session from "retrodryclient/session";
 import globals from "./globals.ts";
 import { sampleGridLayouts, samplePanelLayouts } from "./constants.tsx";
 

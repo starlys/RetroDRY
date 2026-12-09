@@ -4,7 +4,10 @@ import GridView from "./GridView";
 import DatonBanner from "./DatonBanner";
 import CardStack from "./CardStack";
 import { type DatonStackLayer } from "./DatonStackState";
-import { DatonDefResponse, TableDefResponse } from "retrodryclient/wireTypes";
+import type {
+  DatonDefResponse,
+  TableDefResponse,
+} from "retrodryclient/wireTypes";
 import DatonKey, { parseDatonKey } from "retrodryclient/datonKey";
 import Session from "retrodryclient/session";
 import IdleTimer from "retrodryclient/idleTimer";

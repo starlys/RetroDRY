@@ -4,9 +4,8 @@ import { type DatonStackLayer } from "./DatonStackState";
 import type {
   ColDefResponse,
   TableDefResponse,
-} from "../../../RetroDRYClient/src/wireTypes";
-import DropdownState from "../../../RetroDRYClient/src/dropdownState";
-import type Session from "../../../RetroDRYClient/src/Session";
+} from "retrodryclient/wireTypes";
+import Session from "retrodryclient/session";
 import {
   getBaseType,
   getInvalidMemberName,
@@ -20,7 +19,8 @@ import {
   splitOnTilde,
   wireDateTimeToDateTimeInputs,
   wireDateToInput,
-} from "../../../RetroDRYClient/src/utils";
+} from "retrodryclient/utils";
+import DropdownState from "retrodryclient/dropdownState";
 
 //modify row so the hi range is the same as the lo, if hi wasn't set; example: changes '6~' to '6'
 function autoPopulateHiFromLo(row: any, colDef: ColDefResponse) {
@@ -66,7 +66,7 @@ interface TProps {
   width: string;
   isCriterion: boolean;
   session: Session;
-  layer?: DatonStackLayer;
+  layer?: DatonStackLayer | undefined;
   onChanged: () => void;
 }
 const Component = (props: TProps) => {
@@ -374,7 +374,7 @@ const Component = (props: TProps) => {
           <input
             className="criterion date"
             type="date"
-            value={wireDateToInput(loHi[0])}
+            value={wireDateToInput(loHi[0]!)}
             onChange={loDateChanged}
             onFocus={ctrlFocused}
             onBlur={() => ctrlBlurred(true)}
@@ -383,7 +383,7 @@ const Component = (props: TProps) => {
           <input
             className="criterion date"
             type="date"
-            value={wireDateToInput(loHi[1])}
+            value={wireDateToInput(loHi[1]!)}
             onChange={hiDateChanged}
             onFocus={ctrlFocused}
             onBlur={() => ctrlBlurred(false)}
@@ -411,11 +411,11 @@ const Component = (props: TProps) => {
       const loHi = splitOnTilde(row[colDef.name] || "");
       const [valLoDate, valLoTime] = wireDateTimeToDateTimeInputs(
         session,
-        loHi[0],
+        loHi[0]!,
       );
       const [valHiDate, valHiTime] = wireDateTimeToDateTimeInputs(
         session,
-        loHi[1],
+        loHi[1]!,
       );
       const loDateChanged = (ev: any) => {
         rangeChanged(

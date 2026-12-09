@@ -1,12 +1,12 @@
 import { useState } from "react";
-import type { ColDefResponse } from "../../../RetroDRYClient/src/wireTypes";
-import type Session from "../../../RetroDRYClient/src/Session";
+import type { ColDefResponse } from "retrodryclient/wireTypes";
+import Session from "retrodryclient/session";
 import {
   getBaseType,
   wireDateTimeToReadable,
   wireDateToReadable,
-} from "../../../RetroDRYClient/src/utils";
-import DropdownState from "../../../RetroDRYClient/src/dropdownState";
+} from "retrodryclient/utils";
+import DropdownState from "retrodryclient/dropdownState";
 
 function textToHtml(s: string) {
   return (s || "")

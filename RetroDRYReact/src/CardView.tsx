@@ -4,7 +4,7 @@ import CardView from "./CardView";
 import GridView from "./GridView";
 import EditValue from "./EditValue";
 import { type DatonStackLayer } from "./DatonStackState";
-import {
+import type {
   ColDefResponse,
   DatonDefResponse,
   TableDefResponse,

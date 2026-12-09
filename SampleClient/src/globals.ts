@@ -1,4 +1,4 @@
-import Session from "../../RetroDRYClient/src/Session";
+import Session from "retrodryclient/session";
 
 const g: {
   session: Session | null;

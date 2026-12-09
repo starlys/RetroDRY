@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ColDefResponse } from "retrodryclient/wireTypes";
+import type { ColDefResponse } from "retrodryclient/wireTypes";
 import Session from "retrodryclient/session";
 import {
   getBaseType,

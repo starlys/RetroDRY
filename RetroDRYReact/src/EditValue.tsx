@@ -1,7 +1,10 @@
 import { useState, useReducer, type ReactElement } from "react";
 import EditorPopupError from "./EditorPopupError";
 import { type DatonStackLayer } from "./DatonStackState";
-import { ColDefResponse, TableDefResponse } from "retrodryclient/wireTypes";
+import type {
+  ColDefResponse,
+  TableDefResponse,
+} from "retrodryclient/wireTypes";
 import Session from "retrodryclient/session";
 import {
   getBaseType,
