@@ -103,14 +103,27 @@ namespace RetroDRY
         /// </summary>
         public static object? ChangeType(object? value, Type type)
         {
+            //handle null and empty
             if (value == null || (value is string vs && vs.Length == 0))
             {
                 if (type.IsValueType) return Activator.CreateInstance(type);
                 return null;
             }
+
+            //handle no type change needed
+            if (value.GetType() == type) return value;
+
+            //handle nullable
+            Type type2 = type;
             if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Nullable<>))
-                return Convert.ChangeType(value, type.GetGenericArguments()[0]);
-            return Convert.ChangeType(value, type);
+                type2 = type.GetGenericArguments()[0];
+
+            //handle DateOnly, which was added to C# and SQL drivers, but Convert class doesn't support it
+            if (value is DateOnly valueD && type2 == typeof(DateTime))
+                return valueD.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc);
+
+            //handle all other conversions
+            return Convert.ChangeType(value, type2);
         }
 
         /// <summary>

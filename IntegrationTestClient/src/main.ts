@@ -4,7 +4,7 @@ import { runQuickTestSuite, runSlowTestSuite } from "./testRunner.ts";
 
 document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
     <h1>RetroDRY skeletal demo and integration test runner</h1>
-    This is written in plain javascript with no bundling/transpiling/etc, so you
+    This is written in plain typescrupt with no framework, so you
     can see everything without layers of complexity.
 
     <button id="counter" type="button"></button>

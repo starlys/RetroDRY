@@ -36,6 +36,7 @@ export const samplePanelLayouts: { [index: string]: PanelLayout } = {
       "supervisorId",
       "supervisorLastName",
       "hireDate",
+      "dateOfBirth",
       "neatDeskRating",
       {
         label: "Red flags",

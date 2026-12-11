@@ -1,6 +1,6 @@
 {
   "name": "retrodryreact",
-  "version": "1.6.1-beta.2",
+  "version": "1.6.1-beta.4",
   "description": "multi-tier tool for data load/save, replication across tiers, and editing",
   "keywords": [
     "framework",
@@ -20,7 +20,7 @@
   },
   "type": "module",
   "exports": {
-    ".": {
+    "./*": {
       "types": "./dist/*.d.ts",
       "import": "./dist/*.js",
       "require": "./dist/*.cjs"
@@ -34,9 +34,7 @@
     "prep1": "copyfiles --flat ../SampleClient/src/retro/*.ts* src",
     "prep2": "tsup"
   },
-  "dependencies": {
-    "@types/react": "18.2.18"
-  },
+  "dependencies": {},
   "devDependencies": {
     "@types/react": "19.3.3",
     "@typescript/typescript6": "6.0.2",

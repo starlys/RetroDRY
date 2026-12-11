@@ -24,6 +24,7 @@ drop table EmployeeContact;
 drop table Employee;
 drop table SaleStatus;
 drop table PhoneType;
+drop table BigTable;
 
 create table PhoneType (
 PhoneTypeId smallserial primary key,
@@ -41,7 +42,8 @@ EmployeeId serial primary key,
 FirstName varchar(50) not null,
 LastName varchar(50) not null,
 SupervisorId int references Employee,
-HireDate date,
+HireDate date not null,
+DateOfBirth date,
 IsToxic boolean not null,
 NeatDeskRating int not null
 );
@@ -190,7 +192,7 @@ SampleClient is used to test and develop React components. It uses vite as a bui
 - Change to Release mode (not debug).
 - Right click RetroDRY project node and choose Pack.
 - In terminal, go to bin subfolder where the .nupkg file was just written.
-- (first time) Create nuget user and obtain API keys at nuget.org web site.
+- Create nuget user and obtain API keys at nuget.org web site. Starting in 2026 you have to get a 30-day key.
 - Issue this command, replacing API key and version with the correct values:
   - dotnet nuget push RetroDRY.1.0.0.nupkg -k YOURAPIKEYHERE -s https://api.nuget.org/v3/index.json
 
