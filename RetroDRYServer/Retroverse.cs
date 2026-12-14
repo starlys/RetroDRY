@@ -596,7 +596,7 @@ namespace RetroDRY
         /// </summary>
         public virtual RetroSql? GetSqlInstance(DatonKey key)
         {
-            if (SqlOverrides.TryGetValue(key.Name, out RetroSql r)) return r;
+            if (SqlOverrides.TryGetValue(key.Name, out RetroSql? r)) return r;
             return DefaultSql;
         }
 

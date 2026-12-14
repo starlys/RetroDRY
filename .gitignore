@@ -6,7 +6,5 @@ obj
 *.code-workspace
 node_modules
 /RetroDRYClient/dist
-/RetroDRYClient/lib
-/SampleClient/build
-RetroDRYReact/src
-RetroDRYReact/dist
+/RetroDRYReact/dist
+/SampleClient/dist

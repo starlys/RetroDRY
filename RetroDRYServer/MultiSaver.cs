@@ -258,13 +258,16 @@ namespace RetroDRY
             if (!item.Modified.Key.IsNew) return;
             var mainTdef = item.DatonDef.MainTableDef;
             var r = RecurPoint.FromDaton(item.DatonDef, item.Modified);
-            if (r is RowRecurPoint rr)
+            if (r is RowRecurPoint rr && mainTdef.PrimaryKeyFieldName != null)
             {
-                object pk = mainTdef.RowType.GetField(mainTdef.PrimaryKeyFieldName).GetValue(rr.Row);
-                var pkdef = mainTdef.Cols.Single(c => c.FieldName == mainTdef.PrimaryKeyFieldName);
-                string pkString = Retrovert.FormatRawJsonValue(pkdef, pk);
-                item.Modified.Key = new PersistonKey(item.Modified.Key.Name, pkString, false);
-                return;
+                object? pk = mainTdef?.RowType?.GetField(mainTdef.PrimaryKeyFieldName)?.GetValue(rr.Row);
+                var pkdef = mainTdef?.Cols.Single(c => c.FieldName == mainTdef.PrimaryKeyFieldName);
+                if (pkdef != null)
+                {
+                    string pkString = Retrovert.FormatRawJsonValue(pkdef, pk);
+                    item.Modified.Key = new PersistonKey(item.Modified.Key.Name, pkString, false);
+                    return;
+                }
             }
 
             //if reached here, client semantics was unexpected: it should have sent a new persiston only for a daton type

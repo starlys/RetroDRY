@@ -129,7 +129,7 @@ namespace RetroDRY
 
                 //copy rowsDict into daton's main table IList
                 var listField = datondef.Type.GetField(datondef.MainTableDef.Name);
-                if (rowsForParent != null)
+                if (rowsForParent != null && listField != null)
                 {
                     var list = Utils.CreateOrGetFieldValue<IList>(daton, listField) 
                         ?? throw new Exception("Could not get list field value in Load");
@@ -406,7 +406,8 @@ namespace RetroDRY
                     ?? throw new Exception("Expected RowsByParentKey in LoadChildTablesRecursive");
 
                 //deal out the rows into the parent objects' Lists of this type
-                var listField = parentdef.RowType.GetField(childTabledef.Name);
+                var listField = parentdef.RowType.GetField(childTabledef.Name)
+                    ?? throw new Exception($"Could not get field {childTabledef.Name} field in LoadChildTablesRecursive");
                 foreach (object parentKey in rowdict.Keys)
                 {
                     var rowsForParent = rowdict[parentKey];
@@ -427,12 +428,14 @@ namespace RetroDRY
         /// </summary>
         protected static Dictionary<object, Row> RestructureByPrimaryKey(TableDef tabledef, Dictionary<object, List<Row>> rowdict)
         {
+            if (tabledef.PrimaryKeyFieldName == null) throw new Exception("RestructureByPrimaryKey expected PrimaryKeyFieldName");
             var pkField = tabledef.RowType.GetField(tabledef.PrimaryKeyFieldName);
             var flattenedRows = rowdict.Values.SelectMany(x => x);
             var rowsByPK = new Dictionary<object, Row>();
             foreach (var row in flattenedRows)
             {
-                object rowpk = pkField.GetValue(row);
+                object rowpk = pkField?.GetValue(row)
+                    ?? throw new Exception("RestructureByPrimaryKey found null primary key");
                 rowsByPK[rowpk] = row;
             }
             return rowsByPK;
@@ -448,7 +451,9 @@ namespace RetroDRY
             foreach (var coldef in tabledef.Cols)
             {
                 if (coldef.IsCustom || coldef.IsComputed) continue;
-                ret.Add(new LoadColInfo(++colIdx, tabledef.RowType.GetField(coldef.FieldName), SqlColumnExpression(dbdef, tabledef, coldef)));
+                FieldInfo f = tabledef.RowType.GetField(coldef.FieldName)
+                    ?? throw new Exception($"BuildColumnsToLoadList expected {coldef.FieldName} to exist");
+                ret.Add(new LoadColInfo(++colIdx, f, SqlColumnExpression(dbdef, tabledef, coldef)));
             }
             return ret;
         }

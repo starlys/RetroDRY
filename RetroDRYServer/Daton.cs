@@ -33,7 +33,8 @@ namespace RetroDRY
                     ?? throw new Exception("Failed to construct daton in Clone");
                 target.Key = Key;
                 target.Version = Version;
-                var listField = datondef.Type.GetField(datondef.MainTableDef.Name);
+                var listField = datondef.Type.GetField(datondef.MainTableDef.Name)
+                    ?? throw new Exception($"Failed to resolve field {datondef.MainTableDef.Name} in Clone");
                 var sourceList = listField.GetValue(this) as IList;
                 var targetList = listField.GetValue(target) as IList;
                 if (sourceList != null)

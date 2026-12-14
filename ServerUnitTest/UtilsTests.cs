@@ -16,7 +16,7 @@ namespace UnitTest
             Assert.AreEqual("bool", Utils.InferredWireType(typeof(bool)));
             Assert.AreEqual("nbool", Utils.InferredWireType(typeof(bool?)));
             Assert.AreEqual("blob", Utils.InferredWireType(typeof(byte[])));
-            Assert.ThrowsException<Exception>(() => Utils.InferredWireType(typeof(Task)));
+            Assert.ThrowsExactly<Exception>(() => Utils.InferredWireType(typeof(Task)));
         }
 
         [TestMethod]

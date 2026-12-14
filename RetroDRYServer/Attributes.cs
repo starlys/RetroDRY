@@ -16,10 +16,9 @@ namespace RetroDRY
     /// If applied to a viewon row class, changes the SQL FROM expression to this exact string; if missing, uses SqlTableName
     /// </summary>
     [AttributeUsage(AttributeTargets.Class, AllowMultiple = false, Inherited = false)]
-    public class SqlFromAttribute : Attribute
+    public class SqlFromAttribute(string fromClause) : Attribute
     {
-        public string FromClause { get; set; }
-        public SqlFromAttribute(string fromClause) { FromClause = fromClause; }
+        public string FromClause { get; set; } = fromClause;
     }
 
     /// <summary>
@@ -27,20 +26,18 @@ namespace RetroDRY
     /// if missing for a column, uses no table name
     /// </summary>
     [AttributeUsage(AttributeTargets.Class | AttributeTargets.Field, AllowMultiple = false, Inherited = false)]
-    public class SqlTableNameAttribute : Attribute
+    public class SqlTableNameAttribute(string name) : Attribute
     {
-        public string Name { get; set; }
-        public SqlTableNameAttribute(string name) { Name = name; }
+        public string Name { get; set; } = name;
     }
 
     /// <summary>
     /// If applied, changes the SQL column name of the column; if missing, uses the field name
     /// </summary>
     [AttributeUsage(AttributeTargets.Field, AllowMultiple = false, Inherited = false)]
-    public class SqlColumnNameAttribute : Attribute
+    public class SqlColumnNameAttribute(string name) : Attribute
     {
-        public string Name { get; set; }
-        public SqlColumnNameAttribute(string name) { Name = name; }
+        public string Name { get; set; } = name;
     }
 
     /// <summary>
@@ -55,10 +52,9 @@ namespace RetroDRY
     /// If applied, it can override the default choice for wire type
     /// </summary>
     [AttributeUsage(AttributeTargets.Field, AllowMultiple = false, Inherited = false)]
-    public class WireTypeAttribute : Attribute
+    public class WireTypeAttribute(string name) : Attribute
     {
-        public string TypeName { get; set; }
-        public WireTypeAttribute(string name) { TypeName = name; }
+        public string TypeName { get; set; } = name;
     }
 
     /// <summary>
@@ -89,33 +85,30 @@ namespace RetroDRY
     /// Specifies which database the table is stored in
     /// </summary>
     [AttributeUsage(AttributeTargets.Class, AllowMultiple = false, Inherited = false)]
-    public class DatabaseNumberAttribute : Attribute
+    public class DatabaseNumberAttribute(int num) : Attribute
     {
-        public int Num { get; set; }
-        public DatabaseNumberAttribute(int num) { Num = num; }
+        public int Num { get; set; } = num;
     }
 
     /// <summary>
     /// Specifies the default language prompt for the table or column
     /// </summary>
     [AttributeUsage(AttributeTargets.Class | AttributeTargets.Field, AllowMultiple = false, Inherited = false)]
-    public class PromptAttribute : Attribute
+    public class PromptAttribute(string prompt) : Attribute
     {
-        public string Prompt { get; set; }
-        public PromptAttribute(string prompt) { Prompt = prompt; }
+        public string Prompt { get; set; } = prompt;
     }
 
     /// <summary>
     /// Specifies that this column is the primary key of the table
     /// </summary>
     [AttributeUsage(AttributeTargets.Field, AllowMultiple = false, Inherited = false)]
-    public class PrimaryKeyAttribute : Attribute
+    public class PrimaryKeyAttribute(bool databaseAssigned) : Attribute
     {
         /// <summary>
         /// True if the database assigns the primary key when the row is inserted; false if the client has to supply the value
         /// </summary>
-        public bool DatabaseAssigned { get; set; }
-        public PrimaryKeyAttribute(bool databaseAssigned) { DatabaseAssigned = databaseAssigned; }
+        public bool DatabaseAssigned { get; set; } = databaseAssigned;
     }
 
     /// <summary>
@@ -123,33 +116,30 @@ namespace RetroDRY
     /// When using this attribute, do not also declare the field in the child table.
     /// </summary>
     [AttributeUsage(AttributeTargets.Class, AllowMultiple = false, Inherited = false)]
-    public class ParentKeyAttribute : Attribute
+    public class ParentKeyAttribute(string fname) : Attribute
     {
-        public string FieldName { get; set; }
-        public ParentKeyAttribute(string fname) { FieldName = fname; }
+        public string FieldName { get; set; } = fname;
     }
 
     /// <summary>
     /// Specifies the persiston whose primary key is referenced by this column
     /// </summary>
     [AttributeUsage(AttributeTargets.Field, AllowMultiple = false, Inherited = false)]
-    public class ForeignKeyAttribute : Attribute
+    public class ForeignKeyAttribute(Type target) : Attribute
     {
-        public Type Target { get; set; }
-        public ForeignKeyAttribute(Type target) { Target = target; }
+        public Type Target { get; set; } = target;
     }
 
     /// <summary>
     /// Specifies behavior for constrained selection of the value for this column
     /// </summary>
     [AttributeUsage(AttributeTargets.Field, AllowMultiple = false, Inherited = false)]
-    public class SelectBehaviorAttribute : Attribute
+    public class SelectBehaviorAttribute(Type target) : Attribute
     {
         /// <summary>
         /// The viewon used to select values for this column
         /// </summary>
-        public Type ViewonType { get; set; }
-
+        public Type ViewonType { get; set; } = target;
         /// <summary>
         /// If set, the viewon will be seeded with a value for this criterion
         /// </summary>
@@ -171,8 +161,6 @@ namespace RetroDRY
         /// if false, then the user will open the viewon separately and perform a search
         /// </summary>
         public bool UseDropdown { get; set; }
-
-        public SelectBehaviorAttribute(Type target) { ViewonType = target; }
     }
 
     /// <summary>
@@ -192,19 +180,16 @@ namespace RetroDRY
     /// Specifies attribute inheritance
     /// </summary>
     [AttributeUsage(AttributeTargets.Class | AttributeTargets.Field, AllowMultiple = false, Inherited = false)]
-    public class InheritFromAttribute : Attribute
+    public class InheritFromAttribute(string source) : Attribute
     {
         /// <summary>
         /// Identifies the daton and optionally table and column names to copy into this object. Format is "datonname" or "datonname.tablename" or "datonname.tablename.colname"
         /// </summary>
-        public string SourceName { get; set; }
-
+        public string SourceName { get; set; } = source;
         /// <summary>
         /// If true, custom columns are copied from a source persiston into a viewon
         /// </summary>
         public bool IncludeCustom { get; set; }
-
-        public InheritFromAttribute(string source) { SourceName = source; }
     }
 
     /// <summary>
@@ -219,10 +204,9 @@ namespace RetroDRY
     /// Specifies that the table may be sorted by this column
     /// </summary>
     [AttributeUsage(AttributeTargets.Field, AllowMultiple = false, Inherited = false)]
-    public class SortColumnAttribute : Attribute
+    public class SortColumnAttribute(bool isdefault = true) : Attribute
     {
-        public bool IsDefault { get; set; }
-        public SortColumnAttribute(bool isdefault = true) { IsDefault = isdefault; }
+        public bool IsDefault { get; set; } = isdefault;
     }
 
     /// <summary>

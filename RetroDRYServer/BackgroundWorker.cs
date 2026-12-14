@@ -24,7 +24,7 @@ namespace RetroDRY
         }
 
         private bool IsDisposed;
-        private readonly List<ScheduleItem> Schedule = new List<ScheduleItem>(); //lock on access
+        private readonly List<ScheduleItem> Schedule = new(); //lock on access
 
         /// <summary>
         /// Create

@@ -75,8 +75,11 @@ namespace SampleServer.Schema
         [LeftJoin("SupervisorId", "LastName"), Prompt("Supervisor")]
         public string? SupervisorLastName;
 
-        [Prompt("Hired on"), ComputedColumn]
+        [Prompt("Hired on")]
         public DateTime HireDate;
+
+        [Prompt("DOB")]
+        public DateTime? DateOfBirth;
 
         [Prompt("Employee is toxic to work environment")]
         public bool IsToxic;
@@ -89,7 +92,6 @@ namespace SampleServer.Schema
         public override void Recompute(Daton? daton)
         {
             base.Recompute(daton);
-            HireDate = DateTime.Today;
         }
 
         [SqlTableName("EmployeeContact"), ParentKey("EmployeeId")]

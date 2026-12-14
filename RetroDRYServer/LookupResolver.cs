@@ -40,7 +40,7 @@ namespace RetroDRY
             if (rowKey == null) return "";
 
             //get the inner dictionary, or create it if not found
-            if (!Datons.TryGetValue(datonKey, out Dictionary<object, string> values))
+            if (!Datons.TryGetValue(datonKey, out Dictionary<object, string>? values))
             {
                 values = new Dictionary<object, string>();
                 Datons[datonKey] = values;
@@ -58,7 +58,7 @@ namespace RetroDRY
                             var rowType = recurRows.First().Row.GetType();
                             var pkField = rowType.GetField(pkColDef.FieldName);
                             var displayField = rowType.GetField(displayColDef.FieldName);
-                            if (displayField != null)
+                            if (displayField != null && pkField != null)
                             {
                                 foreach (var recurR in recurRows)
                                 {
@@ -74,7 +74,7 @@ namespace RetroDRY
 #pragma warning restore IDE0019 // Use pattern matching
 
             //get the display value from the inner dictionary
-            if (!values.TryGetValue(rowKey, out string display)) return "";
+            if (!values.TryGetValue(rowKey, out string? display)) return "";
             return display;
         }
     }

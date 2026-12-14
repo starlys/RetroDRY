@@ -36,7 +36,8 @@ namespace SampleServer.Schema
 
             public int NeatDeskRating;
 
-            public DateTime HireDate; //DEBUG
+            public DateTime HireDate;
+            public DateTime? DateOfBirth;
 
         }
 
